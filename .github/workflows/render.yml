@@ -6,7 +6,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
 
     steps:
       - name: Checkout repository
@@ -57,7 +57,7 @@ jobs:
         run: |
           COMP_ID=$(grep -oE 'id=["'\''][^"'\'']+["'\'']' src/Root.tsx | head -n 1 | sed -E 's/id=["'\'']([^"'\'']+)["'\'']/\1/')
           echo "Detected Composition ID: $COMP_ID"
-          npx remotion render src/index.ts "$COMP_ID" out/video.mp4
+          npx remotion render src/index.ts "$COMP_ID" out/video.mp4 --concurrency=100%
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
